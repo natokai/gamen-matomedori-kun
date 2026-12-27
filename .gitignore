@@ -1,0 +1,13 @@
+# 道具と部品（tools/setup.ps1 で作る）
+/runtime/
+/.venv/
+# 作ったもの
+/dist/
+/app/build/
+/app/.dart_tool/
+/app/.flutter-plugins-dependencies
+/app/windows/flutter/ephemeral/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/

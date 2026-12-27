@@ -1,0 +1,40 @@
+[tool.mypy]
+strict = true
+python_version = "3.14"
+mypy_path = ["engine", "tools"]
+explicit_package_bases = true
+files = ["engine", "tools"]
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["dxcam.*", "onnxruntime.*"]
+ignore_missing_imports = true
+follow_untyped_imports = true
+
+[[tool.mypy.overrides]]
+module = ["onnxruntime"]
+implicit_reexport = true
+
+[[tool.mypy.overrides]]
+module = ["comtypes.*"]
+follow_imports = "skip"
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+src = ["engine", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "PTH", "RET", "BLE", "S", "T20", "PLE", "RUF"]
+ignore = [
+    "RUF001", "RUF002", "RUF003", # 日本語の記号を使うため
+]
+
+[tool.ruff.lint.per-file-ignores]
+"engine/tests/*" = ["S"]
+
+[tool.pytest.ini_options]
+testpaths = ["engine/tests"]
+pythonpath = ["engine", "tools"]
+addopts = "-q --strict-markers -p no:cacheprovider"
+filterwarnings = ["error"]
